@@ -55,12 +55,12 @@ RUN npm run build
 
 ## Approach B: no committed lockfile
 
-Some repositories deliberately exclude lockfiles. This documentation site is one of them: `npm install` is used locally and in the container. It is simpler to review, but it is not a strong reproducibility guarantee.
+Some repositories deliberately exclude lockfiles. This documentation site uses **Approach A** (committed `package-lock.json` + `npm ci --ignore-scripts`); Approach B is documented for repositories that consciously accept drift. `npm install` then `npm run build` is simpler to review, but it is not a strong reproducibility guarantee.
 
 ```json
 {
   "dependencies": {
-    "astro": "7.4.1",
+    "astro": "7.4.14",
     "@astrojs/starlight": "0.42.6"
   },
   "overrides": {
@@ -109,7 +109,7 @@ A clean pass proves the two builds match. A failure identifies the exact files t
 | Deliverable | Recommended combination |
 | --- | --- |
 | Client production site | Lockfile, container digest, hash manifest, signed artifact |
-| Internal docs or marketing site | Lockfile-less with exact versions and a hash manifest |
+| Internal docs or marketing site | Lockfile, hash manifest |
 | Regulated or high-assurance system | Lockfile, digest-pinned container, hash manifest, provenance attestation |
 | Library or package | Frozen lockfile plus published integrity metadata |
 

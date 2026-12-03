@@ -22,10 +22,11 @@ ARG PUBLIC_DOCS_SITE=http://localhost:8088
 
 ENV PUBLIC_DOCS_SITE=${PUBLIC_DOCS_SITE}
 
-# Dependency layer first - reinstalled only when package.json changes.
-# No lockfile is committed, so `npm install` is always used.
-COPY package.json ./
-RUN npm install --no-audit --no-fund
+# Dependency layer first - reinstalled only when package.json/lockfile change.
+# Committed package-lock.json + `npm ci` = reproducible, exact-version install.
+# `--ignore-scripts` blocks malicious package lifecycle scripts (supply-chain hardening).
+COPY package.json package-lock.json .npmrc ./
+RUN npm ci --ignore-scripts --no-audit --no-fund
 
 # Configuration and sources
 COPY astro.config.mjs tsconfig.json ./
@@ -55,8 +56,9 @@ ENV NODE_ENV=production \
 
 # Runtime dependencies (astro + starlight + sitemap) required by the preview
 # server to load astro.config.mjs and serve the dist/ folder.
-COPY package.json ./
-RUN npm install --omit=dev --no-audit --no-fund \
+# `npm ci` uses the committed lockfile; `--ignore-scripts` blocks lifecycle scripts.
+COPY package.json package-lock.json .npmrc ./
+RUN npm ci --omit=dev --ignore-scripts --no-audit --no-fund \
     && npm cache clean --force
 
 # The preview server resolves astro.config.mjs and tsconfig.json (path

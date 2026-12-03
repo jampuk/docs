@@ -65,7 +65,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run build
       - run: npx astro check
       - uses: actions/upload-artifact@v4

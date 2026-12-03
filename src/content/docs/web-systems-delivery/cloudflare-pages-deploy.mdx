@@ -14,7 +14,7 @@ import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
 | Setting | Value | Description |
 | --- | --- | --- |
 | **Root directory** | `docs` | Relative to the repository root where Astro source files live |
-| **Build command** | `npm install && npm run build` | Installs dependencies and builds the site. Use `npm ci` once the lockfile is committed for deterministic builds. |
+| **Build command** | `npm ci --ignore-scripts && npm run build` | `npm ci` installs exactly from the committed `package-lock.json` (deterministic) and fails if it is missing; `--ignore-scripts` blocks package lifecycle scripts. Then builds the site. |
 | **Output directory** | `dist` | Astro's static output directory containing the generated HTML, CSS, and assets. |
 | **Node version** | `24` | Node.js version used for the build environment. Ensure compatibility with your Astro version. |
 | **Production domain** | `docs.jampuk.com` | The default production domain assigned by Cloudflare Pages. |
@@ -105,7 +105,7 @@ PUBLIC_DOCS_SITE=https://docs.jampuk.com npm run build
 PUBLIC_DOCS_SITE=$CF_PAGES_URL npm run build
 ```
 
-> **Tip**: Commit the lockfile (`package-lock.json` or `pnpm-lock.yaml`) so that remote builds use `npm ci` for deterministic installs.
+> **Tip**: Commit `package-lock.json` (this site uses npm) so remote builds use `npm ci --ignore-scripts` for deterministic, supply-chain-hardened installs.
 
 ### Preview deployments
 
@@ -121,7 +121,7 @@ When pushing to a pull request branch, Cloudflare Pages automatically:
 | **Canonical URLs point to default domain** | Verify `PUBLIC_DOCS_SITE` is set correctly in the build command or Pages env vars. |
 | **Sitemap contains wrong URLs** | Check that `PUBLIC_DOCS_SITE` matches the custom domain and regenerate the build. |
 | **GA4 consent banner missing** | Ensure `PUBLIC_GA_MEASUREMENT_ID` is set in `.env` and `astro.config.mjs` forwards it to Partytown. |
-| **Build fails on `npm ci`** | Commit the lockfile or use `npm install` instead for remote builds. |
+| **Build fails on `npm ci`** | Commit `package-lock.json` and ensure it is in sync with `package.json` (regenerate with `npm install`). `npm ci` requires a lockfile; do not fall back to `npm install`. |
 | **Security headers not applied** | Verify `public/_headers` exists at the repository root and has correct format. |
 
 ## Post-deployment verification

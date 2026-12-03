@@ -9,11 +9,12 @@ compatibility_date = "2026-09-01"
 PUBLIC_DOCS_SITE = "https://docs.jampuk.com"
 
 # Cloudflare Pages build settings (dashboard):
-# - Build command: npm install && npm run build
-#   (lockfiles are never committed)
+# - Build command: npm ci --ignore-scripts && npm run build
+#   (package-lock.json is committed; npm ci requires it and fails otherwise)
 # - Build output directory: dist
 # - Root directory: docs
 # - Node version: 24
+# - Dependencies: keep up to date via Dependabot (.github/dependabot.yml)
 
 [assets]
 directory = "./dist"
