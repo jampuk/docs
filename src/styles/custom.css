@@ -197,7 +197,7 @@ h1,
     grid-template-columns:
       calc(
         var(--sl-sidebar-width) - var(--sl-nav-gap) +
-        max(0rem, (100% - var(--sl-sidebar-width) - var(--sl-content-width)) / 2)
+          max(0rem, (100% - var(--sl-sidebar-width) - var(--sl-content-width)) / 2)
       )
       1fr
       auto;
@@ -209,7 +209,7 @@ h1,
     grid-template-columns:
       calc(
         var(--sl-sidebar-width) - var(--sl-nav-pad-x) / 2 - var(--sl-nav-gap) +
-        (100% - 2 * var(--sl-sidebar-width) - var(--sl-content-width)) / 4
+          (100% - 2 * var(--sl-sidebar-width) - var(--sl-content-width)) / 4
       )
       1fr
       auto;
@@ -345,10 +345,10 @@ starlight-aside {
   margin: 24px 0;
 }
 
-.sl-markdown-content aside[aria-label="Caution"],
-starlight-aside[type="caution"],
-.sl-markdown-content aside[aria-label="Danger"],
-starlight-aside[type="danger"] {
+.sl-markdown-content aside[aria-label='Caution'],
+starlight-aside[type='caution'],
+.sl-markdown-content aside[aria-label='Danger'],
+starlight-aside[type='danger'] {
   border-left-color: var(--color-amber);
 }
 
@@ -467,7 +467,9 @@ starlight-card,
   line-height: 1.25;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease,
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
     color 0.2s ease;
 }
 
@@ -641,7 +643,7 @@ starlight-card,
    Show an arrow-up-right cue on those links inside the
    `## Further Readings` section only. */
 .sl-markdown-content .further-readings a[data-external]::after {
-  content: "";
+  content: '';
   display: inline-block;
   width: 0.65rem;
   height: 0.65rem;
@@ -782,7 +784,10 @@ starlight-card,
   border: 1px solid var(--vp-border) !important;
   border-radius: 6px;
   cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  transition:
+    color 0.2s ease,
+    border-color 0.2s ease,
+    background 0.2s ease;
 }
 
 /* Fallback placement: sibling right after the code frame.
@@ -900,7 +905,10 @@ starlight-card,
   border: 1px solid var(--vp-border);
   border-radius: 4px;
   cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background 0.15s ease;
 }
 
 .diagram-icon-btn:hover {
@@ -980,6 +988,3 @@ starlight-card,
   border: 1px solid rgba(51, 65, 85, 0.4);
   pointer-events: none;
 }
-
-
-

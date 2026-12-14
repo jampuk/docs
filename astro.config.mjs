@@ -8,9 +8,7 @@ import { unified } from '@astrojs/markdown-remark';
 // Docs canonical URL can be overridden via env var for preview/prod.
 // Example: PUBLIC_DOCS_SITE=https://docs.jampuk.com npm run build
 const site =
-  process.env.PUBLIC_DOCS_SITE?.trim() ||
-  process.env.SITE?.trim() ||
-  'https://docs.jampuk.com';
+  process.env.PUBLIC_DOCS_SITE?.trim() || process.env.SITE?.trim() || 'https://docs.jampuk.com';
 
 // https://astro.build/config
 // Cloudflare Pages: static output, no adapter required.
@@ -23,9 +21,7 @@ export default defineConfig({
     // and tags the `## Further Readings` section for styling.
     // See src/markdown/external-links.mjs.
     processor: unified({
-      rehypePlugins: [
-        [externalLinks, { site }],
-      ],
+      rehypePlugins: [[externalLinks, { site }]],
     }),
   },
   integrations: [
@@ -242,9 +238,7 @@ export default defineConfig({
         // Sitemaps should only list HTML pages. Endpoints such as robots.txt,
         // llms.txt and humans.txt are generated routes, not navigable pages.
         if (/\.(html|xml|txt|json)$/.test(pathname)) return false;
-        return !['/403', '/404', '/500', '/502', '/503'].some((p) =>
-          pathname.includes(p)
-        );
+        return !['/403', '/404', '/500', '/502', '/503'].some((p) => pathname.includes(p));
       },
     }),
   ],

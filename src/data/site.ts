@@ -14,10 +14,7 @@ export const SITE = {
     'Entry points to Jampuk Intelligence delivery solutions, engagement models, use cases and field notes. Guides and reference cover the Astro, Starlight, Tailwind, Vite, TypeScript and Cloudflare stack.',
   ogImage: '/images/og-image.jpg',
   twitter: '',
-  sameAs: [
-    'https://www.linkedin.com/company/jampuk',
-    'https://github.com/jampuk',
-  ],
+  sameAs: ['https://www.linkedin.com/company/jampuk', 'https://github.com/jampuk'],
   email: 'hi@jampuk.com',
   company: {
     name: 'Jampuk Intelligence Systems',

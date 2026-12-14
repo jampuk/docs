@@ -38,22 +38,22 @@ const pathname = Astro.url.pathname;
 const ogImage = absoluteUrl(SITE.ogImage, SITE_URL);
 
 // Build the JSON-LD @graph — static nodes + per-page breadcrumb
-const jsonLd: Record<string, unknown>[] = [
-  buildOrganization(),
-  buildWebsite(),
-  buildPerson(),
-];
+const jsonLd: Record<string, unknown>[] = [buildOrganization(), buildWebsite(), buildPerson()];
 
 const breadcrumb = buildBreadcrumb(pathname, pageTitle);
 if (breadcrumb) jsonLd.push(breadcrumb);
 
 // Detect whether the page body contains diagram fences so the (heavier)
 // diagram viewer script is only bundled into pages that need it.
-const bodySource: string = starlightRoute.entry.body ?? "";
+const bodySource: string = starlightRoute.entry.body ?? '';
 const hasDiagrams =
   /^```(mermaid|c4)\b/m.test(bodySource) ||
-  /^```(text|txt|plain|plaintext)?\r?\n[\s\S]*?^C4(Context|Container|Component|Dynamic|Deployment)\b/m.test(bodySource) ||
-  /^```\r?\n[\s\S]*?^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram)\b/m.test(bodySource);
+  /^```(text|txt|plain|plaintext)?\r?\n[\s\S]*?^C4(Context|Container|Component|Dynamic|Deployment)\b/m.test(
+    bodySource,
+  ) ||
+  /^```\r?\n[\s\S]*?^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|erDiagram)\b/m.test(
+    bodySource,
+  );
 ---
 
 {/* Starlight's own head: title, canonical, base og:title/description/url/type, favicons */}
@@ -80,16 +80,13 @@ const hasDiagrams =
   type="application/ld+json"
   set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLd })}
 />
-
 {/* Diagram viewer — only pages whose markdown source contains diagram fences
     carry the bundled script (src/scripts/diagram-viewer.js). The "Show
     Diagram" button is injected below Expressive Code's figure frame and opens
     the fullscreen modal viewer. */}
-{hasDiagrams && (
-  <script>
-    import '../scripts/diagram-viewer.js';
-  </script>
-)}
+{hasDiagrams && <script>
+  import '../scripts/diagram-viewer.js';
+</script>}
 
 {gaId && (
   <Fragment>
@@ -101,8 +98,8 @@ const hasDiagrams =
       window.dataLayer = window.dataLayer || [];
       window.gtag =
         window.gtag ||
-        function () {
-          window.dataLayer.push(arguments);
+        function (...args) {
+          window.dataLayer.push(args);
         };
     </script>
 
@@ -125,45 +122,45 @@ const hasDiagrams =
       id="ga-consent-defaults"
     >
       window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        window.dataLayer.push(arguments);
+      function gtag(...args) {
+        window.dataLayer.push(args);
       }
       // Global default: granted
-      gtag("consent", "default", {
-        ad_storage: "granted",
-        ad_user_data: "granted",
-        ad_personalization: "granted",
-        analytics_storage: "granted",
-        functionality_storage: "granted",
-        security_storage: "granted",
+      gtag('consent', 'default', {
+        ad_storage: 'granted',
+        ad_user_data: 'granted',
+        ad_personalization: 'granted',
+        analytics_storage: 'granted',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
         wait_for_update: 500,
       });
       // Restricted default for EEA / UK until explicit consent
-      gtag("consent", "default", {
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied",
-        analytics_storage: "denied",
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
         wait_for_update: 500,
-        region: ["EEA", "UK"],
+        region: ['EEA', 'UK'],
       });
       // Apply a stored decision (if any) before config
-      var stored = null;
+      let stored = null;
       try {
         stored = window.localStorage.getItem(CONSENT_STORAGE_KEY);
-      } catch (e) {
+      } catch {
         /* storage unavailable */
       }
-      if (stored === "granted" || stored === "denied") {
-        gtag("consent", "update", {
+      if (stored === 'granted' || stored === 'denied') {
+        gtag('consent', 'update', {
           ad_storage: stored,
           ad_user_data: stored,
           ad_personalization: stored,
           analytics_storage: stored,
         });
       }
-      gtag("js", new Date());
-      gtag("config", gaId);
+      gtag('js', new Date());
+      gtag('config', gaId);
     </script>
   </Fragment>
 )}

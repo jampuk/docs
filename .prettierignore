@@ -1,0 +1,18 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+.astro/
+
+# Lockfile and deploy archives
+package-lock.json
+deploy*.zip
+
+# Static assets are copied as-is
+public/
+
+# Docs content is authored as-is: Prettier's MDX printer de-indents code
+# fences inside <Steps>/<TabItem> list nesting (e.g. crowdsec-setup.mdx),
+# which breaks the MDX parse ("Expected a closing tag for <TabItem>").
+src/content/**/*.mdx

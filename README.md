@@ -45,17 +45,17 @@ A static documentation site built with **Astro 7** and **Astro Starlight**, host
 
 The docs inherit the Jampuk Design System (dark alpha). All visual tokens are defined as `--sl-*` variables in [`src/styles/custom.css`](src/styles/custom.css). Do not hardcode Starlight internals elsewhere.
 
-| Token | Value |
-| --- | --- |
-| Primary | `#0B132B` |
-| Surface | `#0F172A` |
-| Container | `#1E293B` |
-| Container-high | `#334155` |
+| Token           | Value     |
+| --------------- | --------- |
+| Primary         | `#0B132B` |
+| Surface         | `#0F172A` |
+| Container       | `#1E293B` |
+| Container-high  | `#334155` |
 | Tertiary / cyan | `#0EA5E9` |
-| Amber | `#F59E0B` |
-| Text | `#E2E8F0` |
-| Muted | `#94A3B8` |
-| Outline | `#334155` |
+| Amber           | `#F59E0B` |
+| Text            | `#E2E8F0` |
+| Muted           | `#94A3B8` |
+| Outline         | `#334155` |
 
 **Typography** — `Bricolage Grotesque` for hero/`h1` only; `Space Grotesk` for headings and labels; `Inter` for body; `Fira Code` for code. Google Fonts are loaded from the `head` config in `astro.config.mjs`; font tokens (`--font-display/heading/body/mono`) must stay defined in `custom.css` `:root` or the browser falls back to default serif.
 
@@ -67,13 +67,13 @@ The docs inherit the Jampuk Design System (dark alpha). All visual tokens are de
 
 Starlight's layout is customized to closely emulate **VitePress** via `src/styles/custom.css`. Custom CSS is unlayered, so it overrides Starlight's `@layer starlight.core` rules without `!important`. Selectors target Starlight's real DOM classes.
 
-| Area | Behavior |
-| --- | --- |
-| Header | Logo wordmark far-left, no separate site title (`replacesTitle`); search bar with `Ctrl K` hint aligned to the body content column; "Guides \| Reference" nav links injected into the right group before social icons; single hairline bottom border |
-| Left sidebar | Group labels in white; muted nav items; active item as accent-colored text (no pill); native hairline tree lines on nested items |
-| Main content | Content column capped at `--sl-content-width` (45 rem / 720 px), centered VitePress-style; H1 at 36 px; dark code blocks with outline borders; links in accent cyan |
-| Right sidebar | "On this page" table of contents with muted links; active entry in the main text color |
-| Theme | Dark only — do not re-enable the theme toggle |
+| Area          | Behavior                                                                                                                                                                                                                                             |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Header        | Logo wordmark far-left, no separate site title (`replacesTitle`); search bar with `Ctrl K` hint aligned to the body content column; "Guides \| Reference" nav links injected into the right group before social icons; single hairline bottom border |
+| Left sidebar  | Group labels in white; muted nav items; active item as accent-colored text (no pill); native hairline tree lines on nested items                                                                                                                     |
+| Main content  | Content column capped at `--sl-content-width` (45 rem / 720 px), centered VitePress-style; H1 at 36 px; dark code blocks with outline borders; links in accent cyan                                                                                  |
+| Right sidebar | "On this page" table of contents with muted links; active entry in the main text color                                                                                                                                                               |
+| Theme         | Dark only — do not re-enable the theme toggle                                                                                                                                                                                                        |
 
 The header nav links are injected at runtime by an inline script in `astro.config.mjs` (`head`) targeting `.header .right-group`.
 
@@ -81,14 +81,14 @@ The header nav links are injected at runtime by an inline script in `astro.confi
 
 Pages live in six solution category directories, each with an `index.mdx` overview that lists its guides and references as `LinkCard`s.
 
-| Category directory | Covers |
-| --- | --- |
-| `ai-integrations/` | AI and LLM integration patterns |
-| `devops-engineering/` | CI/CD, containerization, and infra |
-| `modern-web-apps/` | Static and single-page delivery, GitOps and edge protection, performance and SEO, plus the Astro, Tailwind, Vite, TypeScript, Sharp and Partytown stack |
-| `email-deliverability/` | Transactional and bulk email |
-| `agentic-grid/` | Agentic systems and orchestration |
-| `web-systems-delivery/` | Hosting, CDN, and deployment |
+| Category directory      | Covers                                                                                                                                                  |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `ai-integrations/`      | AI and LLM integration patterns                                                                                                                         |
+| `devops-engineering/`   | CI/CD, containerization, and infra                                                                                                                      |
+| `modern-web-apps/`      | Static and single-page delivery, GitOps and edge protection, performance and SEO, plus the Astro, Tailwind, Vite, TypeScript, Sharp and Partytown stack |
+| `email-deliverability/` | Transactional and bulk email                                                                                                                            |
+| `agentic-grid/`         | Agentic systems and orchestration                                                                                                                       |
+| `web-systems-delivery/` | Hosting, CDN, and deployment                                                                                                                            |
 
 Every page must include:
 
@@ -153,25 +153,25 @@ Page quality bar:
 
 ## Project map
 
-| Location | Purpose |
-| --- | --- |
-| `astro.config.mjs` | Starlight + sitemap, static output, site URL via env var; external-link rehype plugin; inline header nav-link injection script |
-| `wrangler.toml` | Cloudflare Pages metadata |
-| `docker-compose.yml` | Local dev / preview via Docker |
-| `public/favicons/` | Site icons served from `/favicons/` |
-| `public/robots.txt` | References the production sitemap; update the domain if the canonical URL changes |
-| `public/_headers` | Security headers for Cloudflare Pages |
-| `src/assets/logo-jampuk-alt.png` | White logo for dark header/sidebar |
-| `src/assets/logo-jampuk.png` | Color/navy logo for light-surface reuse only |
-| `src/components/Footer.astro` | Starlight Footer override — share row + default footer + cookie settings trigger & consent banner |
-| `src/components/ConsentBanner.astro` | Cookie consent banner (Google Consent Mode v2) |
-| `src/components/ShareButtons.astro` | Social, bookmark, email, copy-link, and native share actions |
-| `src/lib/consent.ts` | Consent storage key (`jampuk-docs-consent`) and banner re-open event |
-| `src/content/docs/` | Six solution category dirs, each with `index.mdx` |
-| `src/content.config.ts` | Starlight `docsLoader` + `docsSchema` |
-| `src/markdown/external-links.mjs` | Rehype plugin — external links open in a new tab (`*.jampuk.com` whitelisted to same tab) and `## Further Readings` sections are tagged for CSS |
-| `src/styles/custom.css` | VitePress-emulating Starlight overrides (dark only) |
-| `src/scripts/diagram-viewer.js` | Diagram viewer — injects a "Show Diagram" button below Expressive Code frames for Mermaid/C4 blocks and opens a fullscreen pan/zoom modal (Mermaid 11 loaded lazily from CDN). Bundled by `src/components/Head.astro` only on pages containing diagram fences |
+| Location                             | Purpose                                                                                                                                                                                                                                                       |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `astro.config.mjs`                   | Starlight + sitemap, static output, site URL via env var; external-link rehype plugin; inline header nav-link injection script                                                                                                                                |
+| `wrangler.toml`                      | Cloudflare Pages metadata                                                                                                                                                                                                                                     |
+| `docker-compose.yml`                 | Local dev / preview via Docker                                                                                                                                                                                                                                |
+| `public/favicons/`                   | Site icons served from `/favicons/`                                                                                                                                                                                                                           |
+| `public/robots.txt`                  | References the production sitemap; update the domain if the canonical URL changes                                                                                                                                                                             |
+| `public/_headers`                    | Security headers for Cloudflare Pages                                                                                                                                                                                                                         |
+| `src/assets/logo-jampuk-alt.png`     | White logo for dark header/sidebar                                                                                                                                                                                                                            |
+| `src/assets/logo-jampuk.png`         | Color/navy logo for light-surface reuse only                                                                                                                                                                                                                  |
+| `src/components/Footer.astro`        | Starlight Footer override — share row + default footer + cookie settings trigger & consent banner                                                                                                                                                             |
+| `src/components/ConsentBanner.astro` | Cookie consent banner (Google Consent Mode v2)                                                                                                                                                                                                                |
+| `src/components/ShareButtons.astro`  | Social, bookmark, email, copy-link, and native share actions                                                                                                                                                                                                  |
+| `src/lib/consent.ts`                 | Consent storage key (`jampuk-docs-consent`) and banner re-open event                                                                                                                                                                                          |
+| `src/content/docs/`                  | Six solution category dirs, each with `index.mdx`                                                                                                                                                                                                             |
+| `src/content.config.ts`              | Starlight `docsLoader` + `docsSchema`                                                                                                                                                                                                                         |
+| `src/markdown/external-links.mjs`    | Rehype plugin — external links open in a new tab (`*.jampuk.com` whitelisted to same tab) and `## Further Readings` sections are tagged for CSS                                                                                                               |
+| `src/styles/custom.css`              | VitePress-emulating Starlight overrides (dark only)                                                                                                                                                                                                           |
+| `src/scripts/diagram-viewer.js`      | Diagram viewer — injects a "Show Diagram" button below Expressive Code frames for Mermaid/C4 blocks and opens a fullscreen pan/zoom modal (Mermaid 11 loaded lazily from CDN). Bundled by `src/components/Head.astro` only on pages containing diagram fences |
 
 ## Development conventions
 
@@ -193,12 +193,12 @@ Page quality bar:
 
 ### Scripts
 
-| Command | Purpose |
-| --- | --- |
-| `npm install` | First-time setup (generates `package-lock.json`, which is committed; CI uses `npm ci --ignore-scripts`) |
-| `npm run dev` | Local development server |
-| `npm run build` | Static build to `dist/` (Pagefind index included) |
-| `npm run preview` | Preview the production build |
+| Command           | Purpose                                                                                                 |
+| ----------------- | ------------------------------------------------------------------------------------------------------- |
+| `npm install`     | First-time setup (generates `package-lock.json`, which is committed; CI uses `npm ci --ignore-scripts`) |
+| `npm run dev`     | Local development server                                                                                |
+| `npm run build`   | Static build to `dist/` (Pagefind index included)                                                       |
+| `npm run preview` | Preview the production build                                                                            |
 
 ### Generate `package-lock.json` manually
 
@@ -226,16 +226,16 @@ On Windows + Docker Desktop, ensure the drive/folder is shared with Docker. Comm
 
 `npm audit` checks the dependency tree against registry advisories. It needs **outbound network** to `https://registry.npmjs.org`, a committed `package-lock.json`, and Node+npm; it does **not** need `node_modules`, and it can't run offline. No local Node is required on the remote server. It does not modify anything (use `npm audit fix` to rewrite the lockfile, then re-run `npm ci`).
 
-**Option A - one-off `docker run`.** Run in the repo root on the remote server. Unlike `docker compose run <build-service>`, this does **not** first build your `Dockerfile`, and unlike `docker exec` it doesn't need a running container. Uses `node:24-alpine`, the same image as the `Dockerfile`. `npm ci --ignore-scripts` first guarantees integrity + sync, then `npm audit`.
+**Option A - one-off `docker run`.** Run in the repo root on the remote server. Unlike `docker compose run <build-service>`, this does **not** first build your `Dockerfile`, and unlike `docker exec` it doesn't need a running container. Uses `node:24-alpine`, the same image as the `Dockerfile`. `npm ci --ignore-scripts` first guarantees integrity + sync, then `npm run check` (ESLint + Prettier check), then `npm audit`.
 
 ```sh
 # bash on remote
-docker run --rm -v "$PWD:/app" -w /app node:24-alpine sh -c "npm ci --ignore-scripts --no-audit --no-fund && npm audit --omit=dev --audit-level=moderate"
+docker run --rm -v "$PWD:/app" -w /app node:24-alpine sh -c "npm ci --ignore-scripts --no-audit --no-fund && npm run check && npm audit --omit=dev --audit-level=moderate"
 ```
 
 ```powershell
 # PowerShell on remote Windows
-docker run --rm -v "${PWD}:/app" -w /app node:24-alpine sh -c "npm ci --ignore-scripts --no-audit --no-fund && npm audit --omit=dev --audit-level=moderate"
+docker run --rm -v "${PWD}:/app" -w /app node:24-alpine sh -c "npm ci --ignore-scripts --no-audit --no-fund && npm run check && npm audit --omit=dev --audit-level=moderate"
 ```
 
 **Minimal: audit straight off the committed lockfile (no install).**
@@ -245,6 +245,8 @@ docker run --rm -v "$PWD:/app" -w /app node:24-alpine npm audit --omit=dev --aud
 ```
 
 **Audit build-time dependencies too.** SSGs compile client JS in CI and build-time compromise is a real risk; run `npm audit` without `--omit=dev` as well. `--audit-level=moderate` (or `high`/`critical`) sets the failure threshold; `npm audit` exits non-zero when advisories are found, so it can gate CI. Add `npm audit signatures` to verify registry signatures + provenance. `--json` for machine output. (Other ways: `docker compose exec <service> npm audit --omit=dev` inside a running container, or a separate no-`build` `audit` compose service + `docker compose run --rm audit`.)
+
+**`css-what` override.** `package.json` forces `css-what` to `^8.1.0` via `overrides`: Astro's `svgo` depends on `css-what` < 8.1 (the moderate advisories above), and the only `npm audit fix` on offer was an Astro downgrade. css-what 8.1 keeps the 7.x `parse`/`stringify`/`isTraversal` API and AST shapes, so the override is compatible (verified against identical svgo output). Remove it once Astro/svgo ships with `css-what` >= 8.1.
 
 ## Search
 
@@ -279,24 +281,24 @@ Mermaid and C4 code fences render as raw source in Expressive Code frames, with 
 
 ### Cloudflare Pages
 
-| Setting | Value |
-| --- | --- |
-| Project | `jampuk-docs` |
-| Root directory | `docs` |
-| Production branch | `main` |
-| Node.js | `24` |
+| Setting              | Value                                      |
+| -------------------- | ------------------------------------------ |
+| Project              | `jampuk-docs`                              |
+| Root directory       | `docs`                                     |
+| Production branch    | `main`                                     |
+| Node.js              | `24`                                       |
 | Remote build command | `npm ci --ignore-scripts && npm run build` |
-| Output directory | `dist` |
-| Custom domain | `docs.jampuk.com` (CNAME) |
+| Output directory     | `dist`                                     |
+| Custom domain        | `docs.jampuk.com` (CNAME)                  |
 
 See [`wrangler.toml`](wrangler.toml) and `src/content/docs/web-systems-delivery/cloudflare-pages-deploy.mdx`.
 
 ### Environment variables
 
-| Variable | Production value or purpose |
-| --- | --- |
-| `PUBLIC_DOCS_SITE` | `https://docs.jampuk.com` |
-| `PUBLIC_WEBSITE_URL` | `https://www.jampuk.com` |
+| Variable                   | Production value or purpose                                                 |
+| -------------------------- | --------------------------------------------------------------------------- |
+| `PUBLIC_DOCS_SITE`         | `https://docs.jampuk.com`                                                   |
+| `PUBLIC_WEBSITE_URL`       | `https://www.jampuk.com`                                                    |
 | `PUBLIC_GA_MEASUREMENT_ID` | GA4 measurement ID; leave empty to disable analytics and the consent banner |
 
 Canonical URL resolves as `PUBLIC_DOCS_SITE` → `SITE` → default `https://docs.jampuk.com`. Local Docker defaults to `http://localhost:8088`.
@@ -304,7 +306,6 @@ Canonical URL resolves as `PUBLIC_DOCS_SITE` → `SITE` → default `https://doc
 ```sh
 PUBLIC_DOCS_SITE=https://docs.jampuk.com npm run build
 ```
-
 
 <details>
 <summary><strong>Local Docker testing</strong></summary>
