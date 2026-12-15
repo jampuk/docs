@@ -3,8 +3,7 @@
 // Only renders when a GA Measurement ID is configured via env var.
 // Same contract as blog & website ConsentBanner: the stored decision is applied
 // to GA via `gtag("consent", "update")` and the banner is a fixed bottom bar.
-import { CONSENT_STORAGE_KEY, CONSENT_EVENT } from '@lib/consent';
-
+// The bundled script below imports the consent constants itself.
 const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
 ---
 

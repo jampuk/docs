@@ -55,14 +55,12 @@ const showShare = !data.hero && data.template !== 'splash' && !isIndexPage && !i
 
 <CrossSiteBanner />
 
-{gaId && (
-  <script>
-    import { CONSENT_EVENT } from '@lib/consent';
+{gaId && <script>
+  import { CONSENT_EVENT } from '@lib/consent';
 
-    document.querySelectorAll('[data-consent-trigger]').forEach(function (el) {
-      el.addEventListener('click', function () {
-        window.dispatchEvent(new CustomEvent(CONSENT_EVENT));
-      });
+  document.querySelectorAll('[data-consent-trigger]').forEach(function (el) {
+    el.addEventListener('click', function () {
+      window.dispatchEvent(new CustomEvent(CONSENT_EVENT));
     });
-  </script>
-)}
+  });
+</script>}
