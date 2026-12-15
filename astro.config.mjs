@@ -1,7 +1,6 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import sitemap from '@astrojs/sitemap';
-import partytown from '@astrojs/partytown';
 import externalLinks from './src/markdown/external-links.mjs';
 import { unified } from '@astrojs/markdown-remark';
 
@@ -25,15 +24,6 @@ export default defineConfig({
     }),
   },
   integrations: [
-    partytown({
-      config: {
-        // Forward GA4 commands from the main thread into the Partytown worker.
-        // Only `dataLayer.push` is forwarded: the main-thread `gtag` shim pushes
-        // into `window.dataLayer`, so forwarding `gtag` as well would bounce the
-        // call back to the main thread and loop.
-        forward: ['dataLayer.push'],
-      },
-    }),
     starlight({
       title: 'Jampuk Docs',
       description:
@@ -48,7 +38,7 @@ export default defineConfig({
         replacesTitle: true,
       },
       favicon: '/favicons/favicon-32x32.png',
-      customCss: ['./src/styles/custom.css'],
+      customCss: ['./src/styles/fonts.css', './src/styles/custom.css'],
       // Starlight 0.42 does not auto-detect `src/components/` overrides, so the
       // Footer override (share buttons) must be registered explicitly.
       components: {
@@ -70,53 +60,10 @@ export default defineConfig({
         },
       ],
       head: [
-        // Inline script: inject VitePress-style header nav links
-        // ("Guides | Reference") as the first item of the header's
-        // right group (before the social icons), matching the VitePress
-        // header layout. Starlight hides .right-group below 50rem, so the
-        // links are hidden on mobile for free.
-        {
-          tag: 'script',
-          content: `(function(){
-  function injectNavLinks(){
-    const group = document.querySelector('.header .right-group');
-    if(!group || group.querySelector('.vp-nav')) return;
-    const nav = document.createElement('div');
-    nav.className = 'vp-nav';
-    nav.innerHTML =
-      '<a href="https://read.jampuk.com/">Field Notes</a>' +
-      '<a href="https://www.jampuk.com/">Jampuk.com</a>';
-    group.insertBefore(nav, group.firstChild);
-  }
-  if(document.readyState === 'loading'){
-    document.addEventListener('DOMContentLoaded', injectNavLinks);
-  } else {
-    injectNavLinks();
-  }
-})()`,
-        },
-        {
-          tag: 'link',
-          attrs: {
-            rel: 'preconnect',
-            href: 'https://fonts.googleapis.com',
-          },
-        },
-        {
-          tag: 'link',
-          attrs: {
-            rel: 'preconnect',
-            href: 'https://fonts.gstatic.com',
-            crossorigin: '',
-          },
-        },
-        {
-          tag: 'link',
-          attrs: {
-            href: 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap',
-            rel: 'stylesheet',
-          },
-        },
+        // Header nav links are injected by the externalized
+        // `src/scripts/header-nav.js` (imported in Head.astro) and fonts are
+        // self-hosted via `src/styles/fonts.css` - no inline script or
+        // third-party font stylesheet here, per strict CSP.
         {
           tag: 'meta',
           attrs: {

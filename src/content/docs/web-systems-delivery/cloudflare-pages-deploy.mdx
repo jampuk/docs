@@ -69,7 +69,7 @@ PUBLIC_DOCS_SITE=$CF_PAGES_URL npm run build
 - **`astro.config.mjs`** - Astro configuration
   - Reads `PUBLIC_DOCS_SITE` env var to set the `site` config
   - `output: 'static'` - Cloudflare Pages serves `dist/` directly, no adapter required
-  - Integrates Starlight, Partytown, sitemap, and external links plugin
+  - Integrates Starlight, sitemap, and external links plugin
 
 ## Custom domain
 
@@ -120,7 +120,7 @@ When pushing to a pull request branch, Cloudflare Pages automatically:
 | --- | --- |
 | **Canonical URLs point to default domain** | Verify `PUBLIC_DOCS_SITE` is set correctly in the build command or Pages env vars. |
 | **Sitemap contains wrong URLs** | Check that `PUBLIC_DOCS_SITE` matches the custom domain and regenerate the build. |
-| **GA4 consent banner missing** | Ensure `PUBLIC_GA_MEASUREMENT_ID` is set in `.env` and `astro.config.mjs` forwards it to Partytown. |
+| **GA4 consent banner missing** | Ensure `PUBLIC_GA_MEASUREMENT_ID` is set in `.env` (the banner renders only when it is configured) and that CSP `script-src` allows `https://www.googletagmanager.com`. |
 | **Build fails on `npm ci`** | Commit `package-lock.json` and ensure it is in sync with `package.json` (regenerate with `npm install`). `npm ci` requires a lockfile; do not fall back to `npm install`. |
 | **Security headers not applied** | Verify `public/_headers` exists at the repository root and has correct format. |
 

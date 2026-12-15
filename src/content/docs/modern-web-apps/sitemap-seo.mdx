@@ -33,8 +33,10 @@ const jsonLd = [buildOrganization(), buildWebsite(), buildPerson()];
 ---
 <meta property="og:image" content={ogImage} />
 <meta name="twitter:card" content="summary_large_image" />
-<script type="application/ld+json" set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLd })} />
+<script type="application/ld+json" set:html={safeJsonLd({ '@context': 'https://schema.org', '@graph': jsonLd })} />
 ```
+
+Never embed plain `JSON.stringify` output in a script tag: it does not escape `<`, so a title containing `</script>` would break out of the tag. The `safeJsonLd` helper in `src/lib/seo.ts` escapes `<`, `>` and `&` as JSON unicode escapes.
 
 Use absolute URLs for canonical and social images. Relative image paths fail when a crawler or social platform fetches the page from a different origin.
 

@@ -419,7 +419,7 @@ starlight-card,
   gap: 0.75rem;
 }
 
-/* Social icon buttons: brand colors come from inline --share-* props */
+/* Social icon buttons: brand colors come from per-brand modifier classes */
 .share-social {
   display: inline-flex;
   align-items: center;
@@ -427,9 +427,24 @@ starlight-card,
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 8px;
-  background-color: var(--share-bg, var(--color-container));
-  color: var(--share-fg, var(--vp-text-main));
+  background-color: var(--color-container);
+  color: var(--vp-text-main);
   transition: opacity 0.2s ease;
+}
+
+.share-social--x {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+.share-social--facebook {
+  background-color: #1877f2;
+  color: #ffffff;
+}
+
+.share-social--linkedin {
+  background-color: #0a66c2;
+  color: #ffffff;
 }
 
 .share-social:hover {

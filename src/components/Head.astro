@@ -14,7 +14,6 @@
  */
 import Default from '@astrojs/starlight/components/Head.astro';
 import { SITE } from '../data/site';
-import { CONSENT_STORAGE_KEY } from '../lib/consent';
 import {
   SITE_URL,
   OG_IMAGE_WIDTH,
@@ -24,6 +23,7 @@ import {
   buildWebsite,
   buildPerson,
   buildBreadcrumb,
+  safeJsonLd,
 } from '../lib/seo';
 
 const gaId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
@@ -78,7 +78,7 @@ const hasDiagrams =
 {/* Structured Data */}
 <script
   type="application/ld+json"
-  set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': jsonLd })}
+  set:html={safeJsonLd({ '@context': 'https://schema.org', '@graph': jsonLd })}
 />
 {/* Diagram viewer — only pages whose markdown source contains diagram fences
     carry the bundled script (src/scripts/diagram-viewer.js). The "Show
@@ -88,79 +88,23 @@ const hasDiagrams =
   import '../scripts/diagram-viewer.js';
 </script>}
 
+{/* Header nav links (externalized from the former Starlight `head` inline
+    script in astro.config.mjs, for strict CSP). */}
+<script>
+  import '../scripts/header-nav.js';
+</script>
+
 {gaId && (
   <Fragment>
-    {/* Main-thread gtag shim. `window.dataLayer.push` is patched by
-        Partytown to forward every command into the worker, so the
-        consent banner can update consent without touching gtag.js
-        directly. */}
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      window.gtag =
-        window.gtag ||
-        function (...args) {
-          window.dataLayer.push(args);
-        };
+    {/* Main-thread gtag shim (externalized for strict CSP). */}
+    <script>
+      import '../scripts/gtag-shim.js';
     </script>
-
-    {/* gtag.js is fetched and executed inside the Partytown web worker */}
-    <script
-      type="text/partytown"
-      is:inline
-      src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}
-    ></script>
-
-    {/* The bootstrap MUST also run inside the worker (official Partytown
-        recipe) so consent defaults precede config against the worker's
-        own dataLayer. A previously stored decision is read from
-        localStorage (proxied back to the main thread) and applied before
-        the config call, so the very first hit carries the right state. */}
-    <script
-      type="text/partytown"
-      is:inline
-      define:vars={{ gaId, CONSENT_STORAGE_KEY }}
-      id="ga-consent-defaults"
-    >
-      window.dataLayer = window.dataLayer || [];
-      function gtag(...args) {
-        window.dataLayer.push(args);
-      }
-      // Global default: granted
-      gtag('consent', 'default', {
-        ad_storage: 'granted',
-        ad_user_data: 'granted',
-        ad_personalization: 'granted',
-        analytics_storage: 'granted',
-        functionality_storage: 'granted',
-        security_storage: 'granted',
-        wait_for_update: 500,
-      });
-      // Restricted default for EEA / UK until explicit consent
-      gtag('consent', 'default', {
-        ad_storage: 'denied',
-        ad_user_data: 'denied',
-        ad_personalization: 'denied',
-        analytics_storage: 'denied',
-        wait_for_update: 500,
-        region: ['EEA', 'UK'],
-      });
-      // Apply a stored decision (if any) before config
-      let stored = null;
-      try {
-        stored = window.localStorage.getItem(CONSENT_STORAGE_KEY);
-      } catch {
-        /* storage unavailable */
-      }
-      if (stored === 'granted' || stored === 'denied') {
-        gtag('consent', 'update', {
-          ad_storage: stored,
-          ad_user_data: stored,
-          ad_personalization: stored,
-          analytics_storage: stored,
-        });
-      }
-      gtag('js', new Date());
-      gtag('config', gaId);
+    {/* Google tag `gtag.js`, loaded on the main thread. */}
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
+    {/* Consent Mode v2 defaults + stored choice + `config`. */}
+    <script>
+      import '../scripts/ga4-consent.js';
     </script>
   </Fragment>
 )}

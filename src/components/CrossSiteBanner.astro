@@ -47,7 +47,7 @@
   </button>
 </div>
 
-<script is:inline>
+<script>
   (function () {
     const banner = document.getElementById('cross-site-banner');
     if (!banner) return;
@@ -88,8 +88,8 @@
       }
     }
 
-    // Analytics rides the existing gtag shim (Partytown-forwarded when the
-    // measurement ID is configured; silently absent otherwise).
+    // Analytics rides the existing gtag shim (GA4 when the measurement ID
+    // is configured; silently absent otherwise).
     function track(event, from) {
       try {
         if (typeof window.gtag === 'function') {

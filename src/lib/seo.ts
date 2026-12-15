@@ -17,6 +17,20 @@ export const LOGO_PATH = '/favicons/android-chrome-512x512.png';
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 
+/**
+ * Serialize a value for embedding in a `<script type="application/ld+json">`
+ * tag. Plain `JSON.stringify` does not escape `<`, so a title or description
+ * containing `</script>` would break out of the tag. Escaping `<`, `>` and
+ * `&` as JSON unicode escapes keeps the payload inert while remaining valid
+ * JSON for parsers.
+ */
+export function safeJsonLd(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026');
+}
+
 export function absoluteUrl(path: string, base: string = SITE_URL): string {
   try {
     return new URL(path, base).toString();

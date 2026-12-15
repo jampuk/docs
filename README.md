@@ -171,11 +171,11 @@ Page quality bar:
 | `src/content.config.ts`              | Starlight `docsLoader` + `docsSchema`                                                                                                                                                                                                                         |
 | `src/markdown/external-links.mjs`    | Rehype plugin — external links open in a new tab (`*.jampuk.com` whitelisted to same tab) and `## Further Readings` sections are tagged for CSS                                                                                                               |
 | `src/styles/custom.css`              | VitePress-emulating Starlight overrides (dark only)                                                                                                                                                                                                           |
-| `src/scripts/diagram-viewer.js`      | Diagram viewer — injects a "Show Diagram" button below Expressive Code frames for Mermaid/C4 blocks and opens a fullscreen pan/zoom modal (Mermaid 11 loaded lazily from CDN). Bundled by `src/components/Head.astro` only on pages containing diagram fences |
+| `src/scripts/diagram-viewer.js`      | Diagram viewer — injects a "Show Diagram" button below Expressive Code frames for Mermaid/C4 blocks and opens a fullscreen pan/zoom modal (self-hosted Mermaid 11, loaded lazily from `/vendor/`). Bundled by `src/components/Head.astro` only on pages containing diagram fences |
 
 ## Development conventions
 
-- Keep **self-contained**: no external app imports; do not add Tailwind or SSR adapters unless explicitly requested. GA4 analytics is offloaded via Partytown when configured.
+- Keep **self-contained**: no external app imports; do not add Tailwind or SSR adapters unless explicitly requested. GA4 loads on the main thread when configured (see `src/scripts/ga4-consent.js`); fonts and Mermaid are self-hosted under strict CSP (`public/_headers`). The site has no backend API and no authorization surfaces - `_headers`/CSP are browser hardening, not access control. Any future API handler must authenticate and authorize inside the handler itself, never in frontend or edge-only checks.
 - Use `output: 'static'` — no SSR adapter. Cloudflare Pages serves `dist/` directly.
 - Keep secrets out of source files and logs. Declare env vars with empty or dummy placeholders in `.env.example`.
 - Commit `package-lock.json`; the remote build installs dependencies with `npm ci --ignore-scripts`. Dependency updates flow through Dependabot (`.github/dependabot.yml`).
@@ -269,7 +269,7 @@ Guide pages render a share row between the article body and the footer (social, 
 
 Mermaid and C4 code fences render as raw source in Expressive Code frames, with a **Show Diagram** button below the frame that opens a fullscreen modal viewer rendering the diagram as SVG.
 
-- **Detection is client-side** (`src/scripts/diagram-viewer.js`): fences tagged `mermaid` or `c4` always qualify; unlabeled `text` fences qualify when the raw code starts with a Mermaid/C4 keyword (`flowchart`, `sequenceDiagram`, `C4Context`, …). The modal lazily loads Mermaid 11 from the jsdelivr CDN on first open.
+- **Detection is client-side** (`src/scripts/diagram-viewer.js`): fences tagged `mermaid` or `c4` always qualify; unlabeled `text` fences qualify when the raw code starts with a Mermaid/C4 keyword (`flowchart`, `sequenceDiagram`, `C4Context`, …). The modal lazily loads the self-hosted, pinned Mermaid 11.12.2 bundle from `/vendor/mermaid-11.12.2/` on first open (no CDN; `securityLevel: 'strict'`, `htmlLabels: false`).
 - **Modal interactions**: pan by drag (pointer/touch), wheel and pinch-to-zoom, toolbar with Fit / 1:1 / +/- zoom, and Esc or backdrop click to close. CSS lives in the `.diagram-modal*` section of `src/styles/custom.css` (z-index above the consent banner).
 - **Per-page script gating**: `src/components/Head.astro` scans the page's markdown source (`starlightRoute.entry.body`) for diagram fence patterns and only bundles the viewer script on matching pages.
 - **Expressive Code DOM caveats** (why the implementation looks the way it does):

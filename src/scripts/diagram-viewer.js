@@ -20,8 +20,9 @@
  *     button directly below the code frame. Expressive Code keeps its
  *     <figcaption> hidden when a block has no title, so the button must live
  *     outside EC's managed DOM to stay rendered.
- *  2. Opens a fullscreen modal viewer that lazily loads Mermaid 11 from the
- *     jsdelivr CDN and renders the diagram to SVG. The modal supports:
+ *  2. Opens a fullscreen modal viewer that lazily loads the self-hosted
+ *     Mermaid 11 bundle (`public/vendor/mermaid-11.12.2/`, pinned - no CDN)
+ *     and renders the diagram to SVG. The modal supports:
  *       - Smooth pan & drag (touch/pointer)
  *       - Mousewheel zoom (free, no anchor)
  *       - Touch pinch-to-zoom
@@ -191,46 +192,36 @@
 
   function loadMermaid() {
     if (mermaidReady) return mermaidReady;
-    mermaidReady = new Promise(function (resolve, reject) {
-      var script = document.createElement('script');
-      script.type = 'module';
-      script.textContent = [
-        "import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';",
-        'mermaid.initialize({',
-        '  startOnLoad: false,',
-        "  theme: 'dark',",
-        '  themeVariables: {',
-        "    background: '#0B132B',",
-        "    primaryColor: '#1C2541',",
-        "    primaryTextColor: '#E2E8F0',",
-        "    primaryBorderColor: '#334155',",
-        "    lineColor: '#94A3B8',",
-        "    secondaryColor: '#1E293B',",
-        "    tertiaryColor: '#0EA5E9',",
-        "    edgeLabelBackground: '#1C2541',",
-        "    clusterBkg: '#1C2541',",
-        "    titleColor: '#F59E0B',",
-        "    attributeBackgroundColorEven: '#1C2541',",
-        "    attributeBackgroundColorOdd: '#0B132B',",
-        '  },',
-        '  fontFamily: \'"Fira Code", "Space Grotesk", monospace\',',
-        '  c4: { diagramMarginY: 30 },',
-        '});',
-        'window.__mermaid = mermaid;',
-        "document.dispatchEvent(new Event('mermaid:ready'));",
-      ].join('\n');
-      document.head.appendChild(script);
-
-      document.addEventListener(
-        'mermaid:ready',
-        function () {
-          resolve();
+    // Self-hosted pinned Mermaid 11 ESM bundle (see
+    // `public/vendor/mermaid-11.12.2/`). The `@vite-ignore` keeps the
+    // bundler from rewriting this runtime URL; the chunk imports inside the
+    // bundle resolve relative to the served vendor path.
+    var mermaidUrl = '/vendor/mermaid-11.12.2/esm/mermaid.esm.min.mjs';
+    mermaidReady = import(/* @vite-ignore */ mermaidUrl).then(function (mod) {
+      var mermaid = mod.default || mod;
+      mermaid.initialize({
+        startOnLoad: false,
+        theme: 'dark',
+        securityLevel: 'strict',
+        htmlLabels: false,
+        themeVariables: {
+          background: '#0B132B',
+          primaryColor: '#1C2541',
+          primaryTextColor: '#E2E8F0',
+          primaryBorderColor: '#334155',
+          lineColor: '#94A3B8',
+          secondaryColor: '#1E293B',
+          tertiaryColor: '#0EA5E9',
+          edgeLabelBackground: '#1C2541',
+          clusterBkg: '#1C2541',
+          titleColor: '#F59E0B',
+          attributeBackgroundColorEven: '#1C2541',
+          attributeBackgroundColorOdd: '#0B132B',
         },
-        { once: true },
-      );
-      window.setTimeout(function () {
-        reject(new Error('Mermaid load timeout'));
-      }, 15000);
+        fontFamily: '"Fira Code", "Space Grotesk", monospace',
+        c4: { diagramMarginY: 30 },
+      });
+      return mermaid;
     });
     return mermaidReady;
   }
@@ -603,9 +594,9 @@
     if (titleEl) titleEl.textContent = label;
 
     loadMermaid()
-      .then(function () {
+      .then(function (mermaid) {
         var id = 'diagram-modal-' + ++diagramSeq;
-        return window.__mermaid.render(id, rawCode);
+        return mermaid.render(id, rawCode);
       })
       .then(function (result) {
         loadingEl.style.display = 'none';

@@ -1,9 +1,9 @@
 /**
  * Shared consent-mode helpers.
  *
- * The key is read by the Partytown worker (which proxies `window.localStorage`
- * back to the main thread) so the stored decision is applied before the first
- * GA4 hit, and by the main-thread consent banner.
+ * The key is read by the main-thread GA4 Consent Mode v2 bootstrap
+ * (`src/scripts/ga4-consent.js`) before the first GA4 hit, and by the
+ * consent banner when a choice is stored.
  */
 export const CONSENT_STORAGE_KEY = 'jampuk-docs-consent';
 
