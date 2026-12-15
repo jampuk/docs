@@ -96,11 +96,8 @@ const hasDiagrams =
 
 {gaId && (
   <Fragment>
-    {/* Main-thread gtag shim (externalized for strict CSP). */}
-    <script>
-      import '../scripts/gtag-shim.js';
-    </script>
-    {/* Google tag `gtag.js`, loaded on the main thread. */}
+    {/* Google tag `gtag.js`, loaded on the main thread. The gtag shim lives
+        inside ga4-consent.js so bundle ordering cannot break it. */}
     <script async src={`https://www.googletagmanager.com/gtag/js?id=${gaId}`}></script>
     {/* Consent Mode v2 defaults + stored choice + `config`. */}
     <script>

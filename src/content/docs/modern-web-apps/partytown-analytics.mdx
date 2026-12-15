@@ -34,29 +34,28 @@ PUBLIC_GA_MEASUREMENT_ID=G-XXXXXXX npm run build
 
 ## Script usage (this site, main thread)
 
-Three pieces, in order. The shim and the consent module are external files
-bundled by Astro, so no inline script is needed and `script-src 'self'`
-plus the one allowed Google host covers everything.
+Two pieces. The consent module is an external file bundled by Astro, so no
+inline script is needed and `script-src 'self'` plus the one allowed Google
+host covers everything. The `gtag` shim lives inside the consent module
+itself, so bundle execution order can never leave `window.gtag` undefined
+when the bootstrap runs.
 
 ```astro
-<!-- 1. main thread: shim so page code can call gtag() before gtag.js loads -->
-<script>import '../scripts/gtag-shim.js';</script>
-
-<!-- 2. Google tag, loaded on the main thread -->
+<!-- Google tag, loaded on the main thread -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXX"></script>
 
-<!-- 3. Consent Mode v2 defaults + stored choice + config -->
+<!-- Consent Mode v2 defaults + stored choice + config (shim included) -->
 <script>import '../scripts/ga4-consent.js';</script>
 ```
 
 ```js
-// src/scripts/gtag-shim.js
+// src/scripts/ga4-consent.js - shim first, in the same module
 window.dataLayer = window.dataLayer || [];
 window.gtag = window.gtag || function () {
     window.dataLayer.push(arguments);
 };
 
-// src/scripts/ga4-consent.js (reads the measurement ID from the script tag above)
+// ...then consent defaults (reads the measurement ID from the script tag above)
 gtag('consent', 'default', { analytics_storage: 'granted', wait_for_update: 500 });
 gtag('consent', 'default', { analytics_storage: 'denied', region: ['EEA', 'UK'] });
 // ...apply any stored decision from localStorage here, before config...
