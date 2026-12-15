@@ -6,10 +6,10 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node -e \"const fs=require('fs');const s='dist/404/index.html',d='dist/404.html';if(fs.existsSync(s)&&!fs.existsSync(d)){fs.copyFileSync(s,d);console.log('copied '+s+' -> '+d)}else{console.log('404 copy: skipped ('+(fs.existsSync(d)?d+' exists':s+' missing')+')')}\"",
     "preview": "astro preview",
     "astro": "astro",
-    "cf:pages:build": "astro build",
+    "cf:pages:build": "astro build && node -e \"const fs=require('fs');const s='dist/404/index.html',d='dist/404.html';if(fs.existsSync(s)&&!fs.existsSync(d)){fs.copyFileSync(s,d);console.log('copied '+s+' -> '+d)}else{console.log('404 copy: skipped ('+(fs.existsSync(d)?d+' exists':s+' missing')+')')}\"",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",

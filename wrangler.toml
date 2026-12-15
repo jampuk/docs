@@ -18,3 +18,4 @@ PUBLIC_DOCS_SITE = "https://docs.jampuk.com"
 
 [assets]
 directory = "./dist"
+not_found_handling = "404-page"
