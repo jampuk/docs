@@ -164,11 +164,20 @@ h1,
 }
 
 /* Injected "Field Notes | Jampuk.com" nav links (public/scripts/header-nav.js
-   prepends .vp-nav into .header .right-group, before the social icons). */
+   prepends .vp-nav into .header .right-group and into the mobile drawer
+   footer .mobile-preferences, before the social icons). */
 .vp-nav {
   display: flex;
   align-items: center;
   gap: 1.75rem;
+}
+
+/* Mobile drawer footer: the links get their own row above the social icons
+   and theme select (.mobile-preferences is flex-wrap: wrap and only visible
+   below 50rem, wrapped in md:sl-hidden). */
+.mobile-preferences .vp-nav {
+  flex-basis: 100%;
+  padding-bottom: 0.25rem;
 }
 
 .vp-nav a {
