@@ -61,7 +61,9 @@ export default defineConfig({
       ],
       head: [
         // Header nav links are injected by the externalized
-        // `src/scripts/header-nav.js` (imported in Head.astro) and fonts are
+        // `public/scripts/header-nav.js` (loaded via `is:inline src` in
+        // Head.astro; Astro would otherwise inline it and strict CSP blocks
+        // inline scripts) and fonts are
         // self-hosted via `src/styles/fonts.css` - no inline script or
         // third-party font stylesheet here, per strict CSP.
         {

@@ -163,7 +163,7 @@ h1,
   border-inline-end-color: var(--vp-border);
 }
 
-/* Injected "Guides | Reference" nav links (script in astro.config.mjs
+/* Injected "Field Notes | Jampuk.com" nav links (public/scripts/header-nav.js
    prepends .vp-nav into .header .right-group, before the social icons). */
 .vp-nav {
   display: flex;

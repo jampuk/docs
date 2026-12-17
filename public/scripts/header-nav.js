@@ -1,6 +1,8 @@
 /**
- * Header nav links (externalized from the Starlight `head` config for strict
- * CSP; no inline script). Injects VitePress-style header nav links
+ * Header nav links. Served as a static file from `public/scripts/` and loaded
+ * with `is:inline src` in Head.astro: Astro inlines tiny bundled scripts, and
+ * the strict CSP (script-src-elem 'self', no 'unsafe-inline'/nonce/hash) blocks
+ * inline scripts. Injects VitePress-style header nav links
  * ("Field Notes | Jampuk.com") as the first item of the header's right group
  * (before the social icons). Starlight hides `.right-group` below 50rem, so
  * the links are hidden on mobile for free.

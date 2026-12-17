@@ -88,11 +88,11 @@ const hasDiagrams =
   import '../scripts/diagram-viewer.js';
 </script>}
 
-{/* Header nav links (externalized from the former Starlight `head` inline
-    script in astro.config.mjs, for strict CSP). */}
-<script>
-  import '../scripts/header-nav.js';
-</script>
+{/* Header nav links. `is:inline` keeps Astro from inlining this tiny script:
+    the strict CSP (script-src-elem 'self', no 'unsafe-inline'/nonce/hash)
+    blocks inline scripts, so it must load as a same-origin external file from
+    public/scripts/header-nav.js. */}
+<script is:inline src="/scripts/header-nav.js" defer></script>
 
 {gaId && (
   <Fragment>
